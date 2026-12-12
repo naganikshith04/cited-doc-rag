@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.env
+data/store/
+data/cache/
+web/node_modules/
+web/.next/
+eval/results/smoke*

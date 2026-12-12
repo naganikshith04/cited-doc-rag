@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "citedrag"
+version = "1.0.0"
+description = "Local RAG service that answers document questions with citations checked against retrieved text."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+  "faiss-cpu==1.16.1",
+  "fastapi==0.168.0",
+  "uvicorn==0.56.0",
+  "ollama==0.6.5",
+  "numpy==2.5.5",
+  "httpx==0.29.0",
+  "pypdf==7.3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+citedrag = "citedrag.server:main"
+
+[tool.setuptools.packages.find]
+where = ["api"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "api"]
