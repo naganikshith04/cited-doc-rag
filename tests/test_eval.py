@@ -93,7 +93,7 @@ def test_offline_smoke_run_is_flagged_and_matches_service_thresholds(tmp_path):
             assert {"recall_at_5", "hits", "n", "wilson95", "mrr"} <= set(r)
         assert {"on", "off"} <= set(res["generation"][split])
     assert res["retrieval"]["all"]["hybrid"]["n"] == 50
-    assert set(res["chunk_size_ablation"]) == {"300", "600"}
+    assert set(res["chunk_size_ablation"]) == {"300", "600", "800"}
     # thresholds recorded in the results are the ones the service uses by default
     assert res["thresholds"] == Thresholds().to_dict() == Settings().thresholds.to_dict()
     assert (tmp_path / "smoke.md").read_text(encoding="utf-8").startswith("# SMOKE TEST")

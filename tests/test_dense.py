@@ -51,7 +51,7 @@ def test_k_larger_than_index_returns_all_without_minus_one(env):
 
 
 def test_doc_filter(env):
-    _, store, dense, docs, _ = env
+    _, _, dense, docs, _ = env
     a_id, a_chunks = docs["a.txt"]
     res = dense.search("bm25 triggers stemming", 10, doc_ids=[a_id])
     assert res and {c for c, _ in res} <= {c.id for c in a_chunks}

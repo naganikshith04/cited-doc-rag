@@ -34,7 +34,7 @@ def test_fts_query_shape():
 
 
 def test_doc_filter_applies_before_top_k(store):
-    a, a_chunks = add(store, "a.txt", "banana banana banana banana banana.")
+    _, a_chunks = add(store, "a.txt", "banana banana banana banana banana.")
     text_b = " ".join(f"Sentence {i} mentions a banana in passing." for i in range(8))
     b, b_chunks = add(store, "b.txt", text_b, size=60, overlap=0)
     assert len(b_chunks) >= 3
@@ -55,7 +55,7 @@ def test_reingest_is_idempotent(store):
 
 
 def test_delete_removes_chunks_and_fts_entries(store):
-    d, chunks = add(store, "a.txt", "unique zebra token here.")
+    d, _ = add(store, "a.txt", "unique zebra token here.")
     assert store.bm25("zebra", 5)
     assert store.delete_doc(d) is True
     assert store.counts()["chunks"] == 0

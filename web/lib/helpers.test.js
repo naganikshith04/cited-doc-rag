@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  splitSegments, verdictStyle, summaryLine, rankBarWidth, rrfBarWidth, lineGeometry, pct,
+  splitSegments, verdictStyle, summaryLine, rankBarWidth, rrfBarWidth, lineGeometry, pct, isOrphan,
 } from "./helpers.js";
 import { classifyStatus, errorMessage, parseAskResponse, ApiError, partialResult } from "./api.js";
 
@@ -11,6 +11,15 @@ test("splitSegments covers the whole text and marks span and matched words", () 
   assert.equal(segs.map((s) => s.text).join(""), text);
   assert.deepEqual(segs.map((s) => s.kind), ["plain", "span", "match", "span", "plain"]);
   assert.equal(segs[2].text, "gamma");
+});
+
+test("isOrphan is true only when every citation is outside the retrieved sources", () => {
+  assert.equal(isOrphan(["x1"], ["a", "b"]), true);
+  assert.equal(isOrphan(["x1", "x2"], ["a", "b"]), true);
+  assert.equal(isOrphan(["x1", "a"], ["a", "b"]), false);
+  assert.equal(isOrphan(["a"], ["a", "b"]), false);
+  assert.equal(isOrphan([], ["a"]), false);
+  assert.equal(isOrphan(["x1"], []), true);
 });
 
 test("HTML in a chunk stays a plain string", () => {

@@ -50,7 +50,7 @@ def test_check_env_prints_a_line_per_prerequisite(capsys):
     code = mod.main()
     out = capsys.readouterr().out
     for name in ("python", "faiss", "sqlite-fts5", "ollama"):
-        assert f": " in out and name in out
+        assert ": " in out and name in out
     assert "[PASS] python" in out
     assert "[FAIL] ollama" in out  # no Ollama (and no network) in tests
     assert code == 1

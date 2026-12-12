@@ -21,8 +21,8 @@ from . import metrics
 from .data import ROOT, build_corpus, load_questions, load_splits, resolve_gold
 
 MODES = ("bm25", "dense", "hybrid")
-PRIMARY_CHUNK = 300
-ABLATION_CHUNKS = (300, 600)
+PRIMARY_CHUNK = 800  # the service default chunk size
+ABLATION_CHUNKS = (300, 600, 800)
 
 
 def _settings(tmp: str, size: int, gen_model: str, embed_model: str, url: str, seed: int) -> Settings:

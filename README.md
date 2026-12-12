@@ -111,7 +111,7 @@ Method (see `eval/run.py`):
 - 50 answerable and 10 unanswerable questions over three short notes in `data/eval/` (sources and licence in [data/README.md](data/README.md)). Gold evidence is labelled as `(doc, quote)` and resolved to chunk IDs at run time, so changing the chunk size cannot break labels. Categories: single, paraphrase, multi-chunk, lure, unanswerable.
 - Retrieval: recall@5 (a question counts as a hit when any gold chunk is in the top 5), MRR, counts and Wilson 95% intervals for BM25-only, FAISS-only and RRF.
 - Generation: for each question, N runs at temperature 0 with a fixed seed. Reported as mean and spread: grounded-answer rate (by the lexical verifier), answer correctness (required fact strings present), correct-abstention rate on unanswerable questions, and citation precision. Verifier on versus off.
-- Chunk-size ablation (300 and 600 characters) for retrieval.
+- Chunk-size ablation (300, 600 and 800 characters; 800 is the service default and the primary size for generation) for retrieval.
 - A 10-answer spot-check sheet (`eval/spot_check.csv`) for manual labelling, so the verifier does not only grade itself.
 - Thresholds are tuned on the dev half of `eval/splits.json` only; held-out numbers are reported separately.
 

@@ -61,7 +61,8 @@ def build_corpus(size: int, overlap: int, corpus_dir: Path = CORPUS_DIR) -> dict
     import hashlib
 
     corpus: dict[str, CorpusDoc] = {}
-    for path in sorted(corpus_dir.glob("*.md")):
+    paths = sorted(p for p in corpus_dir.iterdir() if p.suffix.lower() in (".md", ".pdf"))
+    for path in paths:
         data = path.read_bytes()
         doc_id = hashlib.sha256(data).hexdigest()[:12]
         parsed = parse_document(path.name, data)
