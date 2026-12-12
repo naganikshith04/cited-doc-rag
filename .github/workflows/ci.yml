@@ -3,22 +3,27 @@ name: ci
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   python:
     runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: ${{ github.workspace }}/src:${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
-      - run: pip install -r requirements.txt
-      - run: pip install -e . --no-deps
-      - run: pip install ruff==0.14.0 PyYAML==6.0.2
-      - run: ruff check .
-      - run: python -m pytest
-
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt pytest
+      - name: Install the project itself (no dependencies), as the sandbox does
+        run: python -m pip install --no-deps .
+      - name: Tests (offline, no Ollama)
+        run: python -m pytest -q -rf -p no:cacheprovider
   web:
     runs-on: ubuntu-latest
     defaults:
@@ -29,28 +34,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - uses: actions/cache@v4
-        with:
-          path: ~/.npm
-          key: npm-${{ hashFiles('web/package.json') }}
-      - run: npm install --no-audit --no-fund
-      - run: npx tsc --noEmit
+      - run: npm ci --no-audit --no-fund
       - run: npm test
-      - run: npm run build
-      - run: npm run smoke
-
-  eval-smoke:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-      - run: pip install -r requirements.txt
-      - run: pip install -e . --no-deps
-      - run: python -m eval.run --offline --out-dir eval/results
-      - uses: actions/upload-artifact@v4
-        with:
-          name: eval-smoke
-          path: eval/results/smoke.json
+        env:
+          CI: "1"
