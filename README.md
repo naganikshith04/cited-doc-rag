@@ -131,8 +131,10 @@ This writes `eval/results/<date>.json` and `eval/results/results.md` with the mo
 - `faiss-cpu` may lack a Windows wheel; use WSL2 or conda.
 - No OCR: scanned PDFs yield no text. The index is flat and exact, so search cost grows linearly with chunk count.
 - No authentication, because the service is meant to run on localhost only.
-- The web UI is plain JavaScript with JSDoc rather than TypeScript, because the pinned package list has no `@types` packages. On narrow screens the specimen stacks under the answer instead of becoming a bottom sheet, and the claim-to-span line is hidden there.
-- README screenshots and the manual accessibility pass are still to do: I could not run a browser while building this.
+- The web UI is TypeScript (`npm run typecheck` runs `tsc --noEmit`, also in CI). Superseded `.js` stubs remain in `web/` and can be deleted. On narrow screens the specimen stacks under the answer instead of becoming a bottom sheet, and the claim-to-span line is hidden there.
+- README screenshots and the manual accessibility/responsive pass (1280px and 390px) are still to do: I could not run a browser while building this.
+- The eval corpus is three short notes written for this repo, not third-party PDFs. The multi-chunk questions (q33-q42) are tested to resolve to at least two distinct chunks at the default chunk size.
+- The live Ollama run (`make eval`) and the manual labels in `eval/spot_check.csv` have not been done yet.
 - `docs/error-analysis.md` is empty of examples until a real eval run produces failures to analyse.
 
 ## License

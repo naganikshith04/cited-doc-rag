@@ -4,6 +4,8 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 
@@ -26,6 +28,22 @@ def test_requirements_are_exactly_pinned_and_match_pyproject():
     for r in expected - {"pytest==9.2.0"}:
         assert f'"{r}"' in pyproject
     assert '"pytest==9.2.0"' in pyproject and 'requires-python = ">=3.12"' in pyproject
+
+
+def test_workflow_parses_as_yaml_with_lint_and_typecheck_steps():
+    yaml = pytest.importorskip("yaml")
+    doc = yaml.safe_load((ROOT / ".github" / "workflows" / "ci.yml").read_text())
+    assert set(doc["jobs"]) == {"python", "web", "eval-smoke"}
+    for name, job in doc["jobs"].items():
+        assert job["runs-on"] == "ubuntu-latest", name
+        assert all("uses" in s or "run" in s for s in job["steps"]), name
+    py_runs = [s["run"] for s in doc["jobs"]["python"]["steps"] if "run" in s]
+    assert any(r.startswith("ruff check") for r in py_runs)
+    assert any("ruff==" in r for r in py_runs)
+    web_runs = [s["run"] for s in doc["jobs"]["web"]["steps"] if "run" in s]
+    assert "npx tsc --noEmit" in web_runs
+    assert (ROOT / "web" / "tsconfig.json").exists()
+    assert "ruff==" in (ROOT / "pyproject.toml").read_text()
 
 
 def test_workflow_has_the_three_jobs():
@@ -90,6 +108,6 @@ def test_web_design_tokens_and_empty_state_copy():
     css = (ROOT / "web" / "app" / "globals.css").read_text()
     for token in ("--bg: #04060D", "--accent: #7EE0B5", "--accent2: #F2B35E", "prefers-reduced-motion"):
         assert token in css
-    page = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "web" / "components").glob("*.js"))
+    page = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "web" / "components").glob("*.tsx"))
     assert "Load a document." in page and "Everything stays on this machine." in page
     assert (ROOT / "web" / "lib" / "helpers.test.js").exists()

@@ -15,6 +15,8 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: pip install -e . --no-deps
+      - run: pip install ruff==0.14.0 PyYAML==6.0.2
+      - run: ruff check .
       - run: python -m pytest
 
   web:
@@ -32,6 +34,7 @@ jobs:
           path: ~/.npm
           key: npm-${{ hashFiles('web/package.json') }}
       - run: npm install --no-audit --no-fund
+      - run: npx tsc --noEmit
       - run: npm test
       - run: npm run build
       - run: npm run smoke

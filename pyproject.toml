@@ -20,13 +20,19 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==9.2.0"]
+dev = ["pytest==9.2.0", "ruff==0.14.0", "PyYAML==6.0.2"]
 
 [project.scripts]
 citedrag = "citedrag.server:main"
 
 [tool.setuptools.packages.find]
 where = ["api"]
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+select = ["E9", "F"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

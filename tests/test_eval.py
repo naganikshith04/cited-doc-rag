@@ -47,6 +47,15 @@ def test_every_gold_span_resolves_at_any_chunk_size(size):
             assert any(g["quote"] == corpus[doc].parsed.text[start:end] for g in q["gold"])
 
 
+def test_multi_chunk_questions_resolve_to_distinct_chunks_at_default_size():
+    corpus = build_corpus(800, 120)
+    multi = [q for q in QUESTIONS if q["category"] == "multi_chunk"]
+    assert len(multi) >= 10
+    for q in multi:
+        _, ids = resolve_gold(q, corpus)
+        assert len(ids) >= 2, q["id"]
+
+
 def test_splits_are_disjoint_and_cover_every_question():
     splits = load_splits()
     dev, held = set(splits["dev"]), set(splits["heldout"])
