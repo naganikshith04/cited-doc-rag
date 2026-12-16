@@ -114,3 +114,8 @@ def test_concurrent_add_and_search(env):
     [t.join() for t in threads]
     assert not errors
     assert dense.index.ntotal == store.chunk_count()
+
+
+def test_explicit_empty_doc_filter_returns_nothing(env):
+    _, _, dense, _, _ = env
+    assert dense.search("exact search", 5) and dense.search("exact search", 5, doc_ids=[]) == []

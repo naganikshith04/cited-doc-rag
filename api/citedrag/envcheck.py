@@ -8,7 +8,7 @@ import sys
 
 def python_ok() -> tuple[bool, str]:
     v = sys.version_info
-    return v >= (3, 12), f"Python {v.major}.{v.minor}.{v.micro} (need 3.12 or later)"
+    return v >= (3, 11), f"Python {v.major}.{v.minor}.{v.micro} (need 3.11 or later)"
 
 
 def faiss_ok() -> tuple[bool, str]:

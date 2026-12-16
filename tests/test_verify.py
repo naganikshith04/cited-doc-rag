@@ -142,3 +142,10 @@ def test_fault_injection_swapped_citations_are_caught():
         caught += out[0]["verdict"] != "supported"
     assert false_rejects / (2 * len(pairs)) <= 0.05
     assert caught / len(pairs) >= 0.95
+
+
+def test_mixed_citation_with_a_fabricated_id_is_retried():
+    from citedrag.verify import failing
+    v, n = verdict("FAISS performs exact search using inner product.", ["bad", "c1id"])
+    assert v["verdict"] == "supported" and n == 1
+    assert failing([v]) == [v]  # the fabricated ID still triggers a retry and keeps grounded false

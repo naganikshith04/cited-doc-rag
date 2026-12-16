@@ -184,6 +184,8 @@ class Store:
             "JOIN chunks c ON c.rowid = chunks_fts.rowid WHERE chunks_fts MATCH ?"
         )
         params: list = [match]
+        if doc_ids is not None and not doc_ids:
+            return []  # an explicit empty selection means no documents, not all of them
         if doc_ids:
             sql += " AND c.doc_id IN (" + _marks(len(doc_ids)) + ")"
             params.extend(doc_ids)

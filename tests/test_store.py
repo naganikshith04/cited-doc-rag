@@ -67,3 +67,8 @@ def test_meta_roundtrip_and_parameterised_ids(store):
     store.set_meta("embed_model", "m")
     assert store.get_meta("embed_model") == "m"
     assert store.get_chunks(["' OR 1=1 --"]) == {}
+
+
+def test_explicit_empty_doc_filter_returns_nothing(store):
+    add(store, "a.txt", "banana banana banana.")
+    assert store.bm25("banana", 5) and store.bm25("banana", 5, doc_ids=[]) == []

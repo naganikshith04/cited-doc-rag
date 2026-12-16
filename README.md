@@ -18,7 +18,7 @@ Everything runs on `127.0.0.1`. No cloud calls.
 
 ## Quickstart
 
-Requirements: Python 3.12+, Node 22+ for the web UI, [Ollama](https://ollama.com).
+Requirements: Python 3.11+ (3.12 recommended), Node 22+ for the web UI, [Ollama](https://ollama.com).
 
 ```bash
 ollama pull llama3.1:8b

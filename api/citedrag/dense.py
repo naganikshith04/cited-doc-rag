@@ -137,7 +137,7 @@ class DenseIndex:
             if index is None or index.ntotal == 0 or k <= 0:
                 return []
             allowed: set[int] | None = None
-            if doc_ids:
+            if doc_ids is not None:  # an explicit empty selection means no documents, not all of them
                 allowed = set(self.store.faiss_ids_for_docs(list(doc_ids)))
                 if not allowed:
                     return []

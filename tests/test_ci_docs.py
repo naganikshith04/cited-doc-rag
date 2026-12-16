@@ -21,13 +21,13 @@ def test_requirements_are_exactly_pinned_and_match_pyproject():
     assert {"faiss-cpu", "fastapi", "uvicorn", "ollama", "numpy", "httpx", "pypdf", "pytest"} <= names
     expected = {
         "faiss-cpu==1.16.1", "fastapi==0.168.0", "uvicorn==0.56.0", "ollama==0.6.5",
-        "numpy==2.5.5", "httpx==0.29.0", "pypdf==7.3.1", "pytest==9.2.0",
+        "numpy==2.4.6", "httpx==0.29.0", "pypdf==7.3.1", "pytest==9.2.0",
     }
     assert req == expected
     pyproject = (ROOT / "pyproject.toml").read_text()
     for r in expected - {"pytest==9.2.0"}:
         assert f'"{r}"' in pyproject
-    assert '"pytest==9.2.0"' in pyproject and 'requires-python = ">=3.12"' in pyproject
+    assert '"pytest==9.2.0"' in pyproject and 'requires-python = ">=3.11"' in pyproject
 
 
 def test_workflow_parses_as_yaml_with_lint_and_typecheck_steps():

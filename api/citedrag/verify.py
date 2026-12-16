@@ -196,4 +196,7 @@ def verify_answer(
 
 
 def failing(verdicts: list[dict]) -> list[dict]:
-    return [v for v in verdicts if v["verdict"] in ("rejected", "uncited", "partial")]
+    """Sentences that need a retry. A sentence that also cites a fabricated or rejected chunk counts too, even when
+    another of its citations supports it, so a bad citation is never passed off as grounded."""
+    return [v for v in verdicts
+            if v["verdict"] in ("rejected", "uncited", "partial") or v.get("rejected_citations")]
